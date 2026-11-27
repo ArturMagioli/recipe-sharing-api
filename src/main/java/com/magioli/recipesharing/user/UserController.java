@@ -1,5 +1,6 @@
 package com.magioli.recipesharing.user;
 
+import com.magioli.recipesharing.auth.dto.LoginResponseDto;
 import com.magioli.recipesharing.user.dto.RecipeSharingUserDto;
 import com.magioli.recipesharing.user.dto.RecipeSharingUserResponseDto;
 import com.magioli.recipesharing.user.service.RecipeSharingUserService;
@@ -33,14 +34,10 @@ public class UserController {
     }
 
     @PutMapping
-    public ResponseEntity<String> updateUser(Authentication authentication, @RequestBody @Validated RecipeSharingUserDto updatedUser) {
+    public ResponseEntity<LoginResponseDto> updateUser(Authentication authentication, @RequestBody @Validated RecipeSharingUserDto updatedUser) {
         RecipeSharingUserDto userAuth = (RecipeSharingUserDto) authentication.getPrincipal();
-        boolean isUpdated = userService.updateByEmail(updatedUser, userAuth.email());
-        if (isUpdated) {
-            return ResponseEntity.ok("User updated successfully!");
-        } else {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Unable to update resource, please try again later.");
-        }
+        LoginResponseDto userDto = userService.updateByEmail(updatedUser, userAuth.email());
+        return ResponseEntity.ok(userDto);
     }
 
     @DeleteMapping

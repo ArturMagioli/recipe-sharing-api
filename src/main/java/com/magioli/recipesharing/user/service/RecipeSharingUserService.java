@@ -1,5 +1,6 @@
 package com.magioli.recipesharing.user.service;
 
+import com.magioli.recipesharing.auth.dto.LoginResponseDto;
 import com.magioli.recipesharing.auth.dto.RegisterRequestDto;
 import com.magioli.recipesharing.user.dto.RecipeSharingUserDto;
 import com.magioli.recipesharing.user.dto.RecipeSharingUserResponseDto;
@@ -14,7 +15,7 @@ public interface RecipeSharingUserService {
 
     RecipeSharingUserResponseDto findByEmail(String email);
 
-    boolean updateByEmail(RecipeSharingUserDto userDto, String email);
+    LoginResponseDto updateByEmail(RecipeSharingUserDto userDto, String email);
 
     void deleteByEmail(String email);
 }
