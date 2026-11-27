@@ -11,5 +11,5 @@ public interface RecipeSharingUserRepository extends JpaRepository<RecipeSharing
 
     Optional<RecipeSharingUser> findByEmail(String email);
 
-    void deleteByEmail(String email);
+    int deleteByEmail(String email);
 }

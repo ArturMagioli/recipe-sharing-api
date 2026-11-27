@@ -17,5 +17,5 @@ public interface RecipeSharingUserService {
 
     LoginResponseDto updateByEmail(RecipeSharingUserDto userDto, String email);
 
-    void deleteByEmail(String email);
+    boolean deleteByEmail(String email);
 }

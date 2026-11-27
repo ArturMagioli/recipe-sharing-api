@@ -87,8 +87,9 @@ public class RecipeSharingUserServiceImpl implements RecipeSharingUserService {
 
     @Transactional
     @Override
-    public void deleteByEmail(String email) {
-        userRepository.deleteByEmail(email);
+    public boolean deleteByEmail(String email) {
+        int affectedRows = userRepository.deleteByEmail(email);
+        return affectedRows > 0;
     }
 
     private RecipeSharingUserResponseDto convertUserToResponseDto(RecipeSharingUser user) {

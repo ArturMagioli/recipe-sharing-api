@@ -43,7 +43,11 @@ public class UserController {
     @DeleteMapping
     public ResponseEntity<String> deleteUser(Authentication authentication) {
         RecipeSharingUserDto userAuth = (RecipeSharingUserDto) authentication.getPrincipal();
-        userService.deleteByEmail(userAuth.email());
+        boolean isDeleted = userService.deleteByEmail(userAuth.email());
+
+        if (!isDeleted) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("There is no user with email: " + userAuth.email());
+        }
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body("User deleted successfully!");
     }
 }
