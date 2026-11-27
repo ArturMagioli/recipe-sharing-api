@@ -4,9 +4,9 @@ CREATE TABLE IF NOT EXISTS users (
     password varchar(255) NOT NULL,
     email varchar(255) NOT NULL UNIQUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    created_by varchar(20) DEFAULT 'System' NOT NULL,
+    created_by varchar(100) DEFAULT 'System' NOT NULL,
     updated_at TIMESTAMP NULL,
-    updated_by varchar(20) NULL
+    updated_by varchar(100) NULL
 );
 
 CREATE TABLE IF NOT EXISTS recipes (
@@ -18,9 +18,9 @@ CREATE TABLE IF NOT EXISTS recipes (
     instructions TEXT NOT NULL,
     servings INT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    created_by varchar(20) DEFAULT 'System' NOT NULL,
+    created_by varchar(100) DEFAULT 'System' NOT NULL,
     updated_at TIMESTAMP NULL,
-    updated_by varchar(20) NULL,
+    updated_by varchar(100) NULL,
     CONSTRAINT fk_recipes_users
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
@@ -32,9 +32,9 @@ CREATE TABLE IF NOT EXISTS ingredients (
     unit ENUM ('G', 'KG', 'ML', 'L', 'PC', 'TSP', 'TBSP', 'PINCH') NOT NULL,
     ingredient_type varchar (60) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    created_by varchar(20) DEFAULT 'System' NOT NULL,
+    created_by varchar(100) DEFAULT 'System' NOT NULL,
     updated_at TIMESTAMP NULL,
-    updated_by varchar(20) NULL,
+    updated_by varchar(100) NULL,
     CONSTRAINT fk_ingredients_recipes
     FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE SET NULL
 );
