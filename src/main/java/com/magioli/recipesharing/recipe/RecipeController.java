@@ -52,4 +52,12 @@ public class RecipeController {
 
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Recipe updated successfully!");
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable(name = "id") Long recipeId, Authentication authentication) {
+        RecipeSharingUserDto userAuth = (RecipeSharingUserDto) authentication.getPrincipal();
+        String userEmail = userAuth.email();
+        recipeService.delete(recipeId, userEmail);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
 }

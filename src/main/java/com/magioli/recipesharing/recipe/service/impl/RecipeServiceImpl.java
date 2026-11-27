@@ -90,6 +90,16 @@ public class RecipeServiceImpl implements RecipeService {
         return true;
     }
 
+    @Transactional
+    @Override
+    public void delete(Long recipeId, String email) {
+        RecipeSharingUser user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+        Recipe recipe = recipeRepository.findById(recipeId)
+                .orElseThrow(() -> new ResourceNotFoundException("recipe not found with id: " + recipeId));
+        user.getRecipes().remove(recipe);
+    }
+
     private Recipe convertRecipeDtoToEntity(RecipeRequestDto recipeDto) {
         return new Recipe.RecipeBuilder()
                 .title(recipeDto.title())
