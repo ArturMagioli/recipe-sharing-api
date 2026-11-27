@@ -11,6 +11,7 @@ import com.magioli.recipesharing.repositories.RecipeRepository;
 import com.magioli.recipesharing.repositories.RecipeSharingUserRepository;
 import com.magioli.recipesharing.util.ClassConverter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,13 +52,32 @@ public class RecipeServiceImpl implements RecipeService {
         }
         RecipeSharingUser user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
-        Recipe recipe = convertoRecipeDtoToEntity(newRecipe);
+        Recipe recipe = convertRecipeDtoToEntity(newRecipe);
         recipe.createIngredientList();
         user.addRecipe(recipe);
-        return convertToDto(recipe);
+        Recipe createdRecipe = recipeRepository.save(recipe);
+        return convertToDto(createdRecipe);
     }
 
-    //8 pcs egg,0.05 l milk,1 dash salt
+    @Transactional
+    @Override
+    public boolean update(Long recipeId, RecipeRequestDto recipeDto, String email) {
+        if (!usesStandardMetricalSystem(recipeDto.ingredients())) {
+            throw new BadCredentialsException("Invalid format for ingredients" +
+                    " Use the valid format as follows: value unit type");
+        }
+        RecipeSharingUser user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+        Recipe targetRecipe = user.getRecipes().stream()
+                .filter(recipe -> recipe.getId().equals(recipeId))
+                .findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException("Recipe not found with id: " + recipeId));
+        targetRecipe.getIngredientList().clear();
+        BeanUtils.copyProperties(recipeDto, targetRecipe);
+        targetRecipe.createIngredientList();
+        return true;
+    }
+
     private boolean usesStandardMetricalSystem(String ingredients) {
         String[] ingredientArray = ingredients.split(",");
         List<String> standardUnits = ApplicationConstants.standardUnits;
@@ -70,7 +90,7 @@ public class RecipeServiceImpl implements RecipeService {
         return true;
     }
 
-    private Recipe convertoRecipeDtoToEntity(RecipeRequestDto recipeDto) {
+    private Recipe convertRecipeDtoToEntity(RecipeRequestDto recipeDto) {
         return new Recipe.RecipeBuilder()
                 .title(recipeDto.title())
                 .description(recipeDto.description())
@@ -82,7 +102,7 @@ public class RecipeServiceImpl implements RecipeService {
     }
 
     private RecipeDto convertToDto(Recipe recipe) {
-        return new RecipeDto(recipe.getTitle(), recipe.getDescription(), recipe.getIngredients(),
+        return new RecipeDto(recipe.getId(), recipe.getTitle(), recipe.getDescription(), recipe.getIngredients(),
                 recipe.getInstructions(), recipe.getServings(), converter.convertUserToDto(recipe.getUser()));
     }
 }

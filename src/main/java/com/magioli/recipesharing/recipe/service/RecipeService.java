@@ -9,4 +9,5 @@ public interface RecipeService {
 
     List<RecipeDto> getRecipes(String username, String title);
     RecipeDto create(RecipeRequestDto newRecipe, String email);
+    boolean update(Long recipeId, RecipeRequestDto recipeDto, String email);
 }
