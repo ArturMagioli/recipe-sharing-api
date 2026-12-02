@@ -16,4 +16,7 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
     List<Recipe> findRecipeByUsernameLike(@Param("username") String username);
 
     List<Recipe> findRecipeByTitleContainingIgnoreCase(String title);
+    Recipe findNotFrozenRecipe();
+    Recipe findNotBakingRecipe();
+    Recipe findAnyRecipe();
 }

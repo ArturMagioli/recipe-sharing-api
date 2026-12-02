@@ -12,6 +12,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/recipes")
@@ -59,5 +60,11 @@ public class RecipeController {
         String userEmail = userAuth.email();
         recipeService.delete(recipeId, userEmail);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @PostMapping("/recommend")
+    public ResponseEntity<RecipeDto> recommendRecipe(@RequestBody Map<String, String> ipRequest) {
+        RecipeDto recommendedRecipe = recipeService.recommendRecipe(ipRequest.get("userIp"));
+        return ResponseEntity.ok(recommendedRecipe);
     }
 }

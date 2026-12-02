@@ -11,4 +11,5 @@ public interface RecipeService {
     RecipeDto create(RecipeRequestDto newRecipe, String email);
     boolean update(Long recipeId, RecipeRequestDto recipeDto, String email);
     void delete(Long recipeId, String email);
+    RecipeDto recommendRecipe(String ip);
 }
