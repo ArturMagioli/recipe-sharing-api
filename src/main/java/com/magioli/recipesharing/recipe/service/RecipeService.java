@@ -1,5 +1,6 @@
 package com.magioli.recipesharing.recipe.service;
 
+import com.magioli.recipesharing.Client.entities.WeatherStatus;
 import com.magioli.recipesharing.recipe.dto.RecipeDto;
 import com.magioli.recipesharing.recipe.dto.RecipeRequestDto;
 
@@ -11,4 +12,5 @@ public interface RecipeService {
     RecipeDto create(RecipeRequestDto newRecipe, String email);
     boolean update(Long recipeId, RecipeRequestDto recipeDto, String email);
     void delete(Long recipeId, String email);
+    RecipeDto recommendRecipe(String ip);
 }

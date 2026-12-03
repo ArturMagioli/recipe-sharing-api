@@ -25,7 +25,19 @@ import java.util.List;
                             "AND UPPER(r.title) LIKE CONCAT('%', UPPER(:title), '%')"),
         @NamedQuery(name = "Recipe.findRecipeByUsernameLike",
                     query = "SELECT r FROM Recipe r " +
-                            "WHERE UPPER(r.user.username) LIKE CONCAT('%', UPPER(:username), '%')")
+                            "WHERE UPPER(r.user.username) LIKE CONCAT('%', UPPER(:username), '%')"),
+        @NamedQuery(name = "Recipe.findWithoutTypeIngredient",
+                    query = "SELECT r FROM Recipe r " +
+                            "WHERE r.id NOT IN (SELECT i.recipe.id FROM Ingredient i WHERE UPPER(i.ingredientType) LIKE CONCAT('%', UPPER(:ingredientType), '%'))" +
+                            "ORDER BY RANDOM() LIMIT 1"),
+        @NamedQuery(name = "Recipe.findWithoutInstructions",
+                    query = "SELECT r FROM Recipe r " +
+                            "WHERE UPPER(CAST(r.instructions AS string)) NOT LIKE CONCAT('%', UPPER(:instructionOne), '%')" +
+                            "AND UPPER(CAST(r.instructions AS string)) NOT LIKE CONCAT('%', UPPER(:instructionTwo), '%') " +
+                            "ORDER BY RANDOM() LIMIT 1"),
+        @NamedQuery(name = "Recipe.findAnyRecipe",
+                    query = "SELECT r FROM Recipe r " +
+                            "ORDER BY RANDOM() LIMIT 1")
 })
 public class Recipe extends BaseEntity{
 

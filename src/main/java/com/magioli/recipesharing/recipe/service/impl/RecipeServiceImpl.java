@@ -1,5 +1,7 @@
 package com.magioli.recipesharing.recipe.service.impl;
 
+import com.magioli.recipesharing.Client.WeatherClient;
+import com.magioli.recipesharing.Client.entities.WeatherStatus;
 import com.magioli.recipesharing.constants.ApplicationConstants;
 import com.magioli.recipesharing.entities.Recipe;
 import com.magioli.recipesharing.entities.RecipeSharingUser;
@@ -17,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Transactional(readOnly = true)
@@ -26,6 +29,8 @@ public class RecipeServiceImpl implements RecipeService {
     private final RecipeRepository recipeRepository;
     private final RecipeSharingUserRepository userRepository;
     private final ClassConverter converter;
+    private final WeatherClient weatherClient;
+    private final Map<String, Double> standardTemperatureLimits = Map.ofEntries(Map.entry("t1", 28.0), Map.entry("t2", 2.0));
 
     @Override
     public List<RecipeDto> getRecipes(String username, String title) {
@@ -98,6 +103,25 @@ public class RecipeServiceImpl implements RecipeService {
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new ResourceNotFoundException("recipe not found with id: " + recipeId));
         user.getRecipes().remove(recipe);
+    }
+
+    @Override
+    public RecipeDto recommendRecipe(String ip) {
+        Double temp = weatherClient.getCurrentWeatherConditions(ip)
+                .currentConditions()
+                .temp();
+        Recipe recommendedRecipe = getRecipeAccordingTemperature(temp);
+        return convertToDto(recommendedRecipe);
+    }
+
+    private Recipe getRecipeAccordingTemperature(Double temp) {
+        if (temp > standardTemperatureLimits.get("t1")) {
+            return recipeRepository.findWithoutInstructions("bake", "baking");
+        }
+        if (temp < standardTemperatureLimits.get("t2")) {
+            return recipeRepository.findWithoutTypeIngredient("frozen");
+        }
+        return recipeRepository.findAnyRecipe();
     }
 
     private Recipe convertRecipeDtoToEntity(RecipeRequestDto recipeDto) {
