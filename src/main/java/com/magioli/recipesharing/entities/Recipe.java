@@ -26,14 +26,14 @@ import java.util.List;
         @NamedQuery(name = "Recipe.findRecipeByUsernameLike",
                     query = "SELECT r FROM Recipe r " +
                             "WHERE UPPER(r.user.username) LIKE CONCAT('%', UPPER(:username), '%')"),
-        @NamedQuery(name = "Recipe.findNotFrozenRecipes",
+        @NamedQuery(name = "Recipe.findWithoutTypeIngredient",
                     query = "SELECT r FROM Recipe r " +
-                            "WHERE r.id IN (SELECT i.recipe_id FROM Ingredient i WHERE i.ingredientType NOT LIKE UPPER('%frozen%'))" +
+                            "WHERE r.id NOT IN (SELECT i.recipe.id FROM Ingredient i WHERE UPPER(i.ingredientType) LIKE CONCAT('%', UPPER(:ingredientType), '%'))" +
                             "ORDER BY RANDOM() LIMIT 1"),
-        @NamedQuery(name = "Recipe.findNotBakingRecipes",
+        @NamedQuery(name = "Recipe.findWithoutInstructions",
                     query = "SELECT r FROM Recipe r " +
-                            "WHERE UPPER(r.instructions) NOT LIKE UPPER('%bake%')" +
-                            "OR UPPER(r.instructions) NOT LIKE UPPER('%baking%') " +
+                            "WHERE UPPER(CAST(r.instructions AS string)) NOT LIKE CONCAT('%', UPPER(:instructionOne), '%')" +
+                            "AND UPPER(CAST(r.instructions AS string)) NOT LIKE CONCAT('%', UPPER(:instructionTwo), '%') " +
                             "ORDER BY RANDOM() LIMIT 1"),
         @NamedQuery(name = "Recipe.findAnyRecipe",
                     query = "SELECT r FROM Recipe r " +

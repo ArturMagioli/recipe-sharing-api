@@ -1,6 +1,7 @@
 package com.magioli.recipesharing.recipe.service.impl;
 
 import com.magioli.recipesharing.Client.WeatherClient;
+import com.magioli.recipesharing.Client.entities.WeatherStatus;
 import com.magioli.recipesharing.constants.ApplicationConstants;
 import com.magioli.recipesharing.entities.Recipe;
 import com.magioli.recipesharing.entities.RecipeSharingUser;
@@ -19,7 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 @Service
 @Transactional(readOnly = true)
@@ -115,11 +115,11 @@ public class RecipeServiceImpl implements RecipeService {
     }
 
     private Recipe getRecipeAccordingTemperature(Double temp) {
-        if (temp > standardTemperatureLimits.get("t2")) {
-            return recipeRepository.findNotBakingRecipe();
+        if (temp > standardTemperatureLimits.get("t1")) {
+            return recipeRepository.findWithoutInstructions("bake", "baking");
         }
-        if (temp < standardTemperatureLimits.get("t1")) {
-            return recipeRepository.findNotFrozenRecipe();
+        if (temp < standardTemperatureLimits.get("t2")) {
+            return recipeRepository.findWithoutTypeIngredient("frozen");
         }
         return recipeRepository.findAnyRecipe();
     }
