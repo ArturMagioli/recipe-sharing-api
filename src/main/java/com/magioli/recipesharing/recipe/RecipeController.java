@@ -1,5 +1,6 @@
 package com.magioli.recipesharing.recipe;
 
+import com.magioli.recipesharing.Client.entities.IPRequestDto;
 import com.magioli.recipesharing.exception.dto.ExceptionResponseDto;
 import com.magioli.recipesharing.recipe.dto.RecipeDto;
 import com.magioli.recipesharing.recipe.dto.RecipeRequestDto;
@@ -125,10 +126,10 @@ public class RecipeController {
             content = @Content(mediaType = "application/json"))
     @PostMapping("/recommend")
     public ResponseEntity<RecipeDto> recommendRecipe(
-            @Schema(name = "User public ip", example = "186.221.44.11")
+            @Parameter(description = "User ip", example = "186.221.44.11")
             @RequestBody
-            Map<String, String> ipRequest) {
-        RecipeDto recommendedRecipe = recipeService.recommendRecipe(ipRequest.get("userIp"));
+            IPRequestDto ipRequest) {
+        RecipeDto recommendedRecipe = recipeService.recommendRecipe(ipRequest.userIp());
         return ResponseEntity.ok(recommendedRecipe);
     }
 }
