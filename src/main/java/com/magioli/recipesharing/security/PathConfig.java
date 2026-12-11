@@ -13,7 +13,10 @@ public class PathConfig {
         return List.of(
                 "/auth/login",
                 "/auth/register",
-                "/h2-console/**"
+                "/h2-console/**",
+                "/v3/api-docs/**",
+                "/swagger-ui/**",
+                "/swagger-ui.html"
         );
     }
 
