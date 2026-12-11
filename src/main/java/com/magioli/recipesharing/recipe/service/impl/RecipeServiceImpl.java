@@ -1,7 +1,6 @@
 package com.magioli.recipesharing.recipe.service.impl;
 
 import com.magioli.recipesharing.Client.WeatherClient;
-import com.magioli.recipesharing.Client.entities.WeatherStatus;
 import com.magioli.recipesharing.constants.ApplicationConstants;
 import com.magioli.recipesharing.entities.Recipe;
 import com.magioli.recipesharing.entities.RecipeSharingUser;

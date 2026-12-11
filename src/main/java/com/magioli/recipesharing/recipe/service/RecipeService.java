@@ -1,6 +1,5 @@
 package com.magioli.recipesharing.recipe.service;
 
-import com.magioli.recipesharing.Client.entities.WeatherStatus;
 import com.magioli.recipesharing.recipe.dto.RecipeDto;
 import com.magioli.recipesharing.recipe.dto.RecipeRequestDto;
 

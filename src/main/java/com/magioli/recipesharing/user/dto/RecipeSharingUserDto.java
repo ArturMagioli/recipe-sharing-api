@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-@Schema(name = "A user stored in the system")
+@Schema(description = "A user stored in the system")
 public record RecipeSharingUserDto(
 
         @Schema(description = "Username", example = "magioli.artur")

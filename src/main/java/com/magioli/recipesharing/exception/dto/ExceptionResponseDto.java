@@ -7,7 +7,7 @@ import java.util.List;
 
 @Schema(description = "Data of error response")
 public record ExceptionResponseDto(
-        @Schema(description = "Response status code", example = "404", accessMode = Schema.AccessMode.READ_ONLY)
+        @Schema(description = "Response status code", example = "XXX", accessMode = Schema.AccessMode.READ_ONLY)
         HttpStatusCode status,
 
         @Schema(description = "Collection of error messages", example = "{message error 1, message error 2}",
