@@ -12,9 +12,11 @@ public class AuditorAwareImpl implements AuditorAware<String> {
 
     @Override
     public Optional<String> getCurrentAuditor() {
-        RecipeSharingUserDto userAuth = (RecipeSharingUserDto) SecurityContextHolder.getContext()
+        Object userAuth = SecurityContextHolder.getContext()
                 .getAuthentication().getPrincipal();
-        String userEmail = userAuth.email();
-        return Optional.of(userEmail);
+        if (userAuth instanceof RecipeSharingUserDto authenticatedUser) {
+            return Optional.of(authenticatedUser.email());
+        }
+        return Optional.of("System");
     }
 }
