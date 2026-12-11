@@ -10,7 +10,7 @@ public record ExceptionResponseDto(
         @Schema(description = "Response status code", example = "404", accessMode = Schema.AccessMode.READ_ONLY)
         HttpStatusCode status,
 
-        @Schema(description = "Collection of error messages", example = "{Password must be provided, Invalid email provided}",
+        @Schema(description = "Collection of error messages", example = "{message error 1, message error 2}",
         accessMode = Schema.AccessMode.READ_ONLY)
         List<String> messages) {
 }
